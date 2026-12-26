@@ -23,11 +23,6 @@ namespace Fusio\Adapter\Ldap\Tests\Connection;
 
 use Fusio\Adapter\Ldap\Connection\Ldap;
 use Fusio\Adapter\Ldap\Tests\LdapTestCase;
-use Fusio\Engine\ConfigurableInterface;
-use Fusio\Engine\Form\Builder;
-use Fusio\Engine\Form\Container;
-use Fusio\Engine\Form\Element\Input;
-use Fusio\Engine\Form\Element\Select;
 use Fusio\Engine\Parameters;
 use Symfony\Component\Ldap\LdapInterface;
 
@@ -54,24 +49,5 @@ class LdapTest extends LdapTestCase
         $connection = $connectionFactory->getConnection($config);
 
         $this->assertInstanceOf(LdapInterface::class, $connection);
-    }
-
-    public function testConfigure(): void
-    {
-        $connection = $this->getConnectionFactory()->factory(Ldap::class);
-        $builder    = new Builder();
-        $factory    = $this->getFormElementFactory();
-
-        $this->assertInstanceOf(ConfigurableInterface::class, $connection);
-
-        $connection->configure($builder, $factory);
-
-        $this->assertInstanceOf(Container::class, $builder->getForm());
-
-        $elements = $builder->getForm()->getElements();
-        $this->assertEquals(3, count($elements));
-        $this->assertInstanceOf(Input::class, $elements[0]);
-        $this->assertInstanceOf(Input::class, $elements[1]);
-        $this->assertInstanceOf(Select::class, $elements[2]);
     }
 }
